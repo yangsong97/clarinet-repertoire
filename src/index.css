@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-body bg-surface text-black antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .dark body {
+    @apply bg-surface-dark text-white;
+  }
+
+  * {
+    @apply selection:bg-black selection:text-white;
+  }
+
+  .dark * {
+    @apply selection:bg-white selection:text-black;
+  }
+}
+
+@layer components {
+  .pill {
+    @apply px-3.5 py-1.5 rounded-full text-xs font-medium font-body tracking-wide
+           border border-border cursor-pointer transition-all duration-200
+           hover:border-black dark:border-border-dark dark:hover:border-white;
+  }
+
+  .pill-active {
+    @apply bg-black text-white border-black
+           dark:bg-white dark:text-black dark:border-white;
+  }
+
+  .view-tab {
+    @apply text-sm font-body font-medium text-muted cursor-pointer
+           transition-colors duration-200 hover:text-black
+           dark:text-muted-dark dark:hover:text-white;
+  }
+
+  .view-tab-active {
+    @apply text-black dark:text-white;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #444;
+}
+
+/* Timeline custom scrollbar */
+.timeline-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #ccc transparent;
+}
+
+.dark .timeline-scroll {
+  scrollbar-color: #444 transparent;
+}
+
+/* Slide-over animation */
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideOut {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+.slide-in {
+  animation: slideIn 0.25s ease-out forwards;
+}
+
+.slide-out {
+  animation: slideOut 0.2s ease-in forwards;
+}
+
+/* Fade transition for views */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.view-enter {
+  animation: fadeIn 0.3s ease-out forwards;
+}
